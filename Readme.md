@@ -173,7 +173,7 @@ http://localhost:3000
 npm run dev
 ```
 
-Runs on:
+Runs on
 ```bash
 http://localhost:5000
 ```
