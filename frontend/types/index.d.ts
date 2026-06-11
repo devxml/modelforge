@@ -18,10 +18,12 @@ export interface Character {
 
 export interface Generation {
   id: string;
+  _id?: string;
   niche: string;
   sdxlPrompt: string;
   outputUrls: string[];
   createdAt: string;
+  characteristics?: Partial<GeneratePayload>;
 }
 
 export interface GeneratePayload {

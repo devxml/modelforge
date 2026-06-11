@@ -6,6 +6,45 @@ import { buildSDXLPrompt } from '../services/gemini.service';
 import { generateImages } from '../services/sdxl.service';
 import { uploadBufferToCloudinary } from '../services/cloudinary.service';
 
+export const getGenerationConfig = async (_req: Request, res: Response): Promise<void> => {
+  res.status(200).json({
+    success: true,
+    fields: [
+      {
+        key: 'outfit',
+        label: 'Outfit',
+        placeholder: 'Black silk slip dress with gold accessories',
+      },
+      {
+        key: 'location',
+        label: 'Location',
+        placeholder: 'Rooftop in Tokyo at sunset',
+      },
+      {
+        key: 'mood',
+        label: 'Mood',
+        placeholder: 'Confident, cinematic, calm',
+      },
+      {
+        key: 'lighting',
+        label: 'Lighting',
+        placeholder: 'Golden hour, softbox, neon rim light',
+      },
+      {
+        key: 'cameraAngle',
+        label: 'Camera Angle',
+        placeholder: 'Full body portrait, low angle, 85mm lens',
+      },
+    ],
+    styles: ['fashion', 'fitness', 'beauty', 'streetwear', 'editorial'],
+    settings: {
+      outputs: 4,
+      identityLock: true,
+      estimatedSeconds: '30-60',
+    },
+  });
+};
+
 // POST /api/generate
 export const generateScene = async (req: Request, res: Response): Promise<void> => {
   try {

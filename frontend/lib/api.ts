@@ -44,6 +44,7 @@ export const characterAPI = {
 
 // Generation API
 export const generateAPI = {
+  getConfig: () => api.get('/api/generate/config'),
   generate: (payload: {
     niche: string;
     outfit: string;

@@ -1,20 +1,18 @@
-// frontend/components/NicheSelector.tsx
 'use client';
 
 interface Niche {
   id: string;
   label: string;
-  icon: string;
   desc: string;
-  color: string;
+  gradient: string;
 }
 
 const NICHES: Niche[] = [
-  { id: 'fashion', label: 'Fashion', icon: '👗', desc: 'Luxury editorial & designer', color: '#e85d4a' },
-  { id: 'fitness', label: 'Fitness', icon: '💪', desc: 'Athletic & activewear', color: '#5bc4a8' },
-  { id: 'beauty', label: 'Beauty', icon: '✨', desc: 'Skincare & beauty campaigns', color: '#f0a04b' },
-  { id: 'streetwear', label: 'Streetwear', icon: '🧢', desc: 'Urban hypebeast style', color: '#6b8aff' },
-  { id: 'editorial', label: 'Editorial', icon: '📸', desc: 'Avant-garde conceptual', color: '#a78bfa' },
+  { id: 'fashion', label: 'Fashion', desc: 'Luxury editorial', gradient: 'from-rose-500 to-pink-600' },
+  { id: 'fitness', label: 'Fitness', desc: 'Athletic wear', gradient: 'from-emerald-500 to-teal-600' },
+  { id: 'beauty', label: 'Beauty', desc: 'Skincare campaigns', gradient: 'from-amber-400 to-orange-500' },
+  { id: 'streetwear', label: 'Streetwear', desc: 'Urban style', gradient: 'from-blue-500 to-indigo-600' },
+  { id: 'editorial', label: 'Editorial', desc: 'Avant-garde', gradient: 'from-violet-500 to-purple-600' },
 ];
 
 interface NicheSelectorProps {
@@ -25,29 +23,36 @@ interface NicheSelectorProps {
 export default function NicheSelector({ selected, onSelect }: NicheSelectorProps) {
   return (
     <div>
-      <label className="block text-xs font-mono uppercase tracking-widest mb-3" style={{ color: 'var(--muted)' }}>
-        Select Niche
+      <label className="block text-xs font-mono uppercase tracking-widest text-text-muted mb-3">
+        Creative Niche
       </label>
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2" role="radiogroup" aria-label="Select niche">
         {NICHES.map((niche) => {
           const isActive = selected === niche.id;
           return (
             <button
               key={niche.id}
               type="button"
+              role="radio"
+              aria-checked={isActive}
               onClick={() => onSelect(niche.id)}
-              className="p-3 rounded-xl border transition-all text-left hover:scale-105"
-              style={{
-                background: isActive ? `${niche.color}18` : 'var(--surface)',
-                borderColor: isActive ? niche.color : 'var(--border)',
-                borderWidth: isActive ? '1.5px' : '1px',
-              }}
+              className={`
+                relative p-4 rounded-xl border text-left transition-all duration-200 focus-ring
+                ${isActive
+                  ? 'border-accent/50 bg-accent/5 shadow-lg shadow-accent/10 scale-[1.02]'
+                  : 'border-border bg-surface hover:border-border-hover hover:bg-surface-2'
+                }
+              `}
             >
-              <div className="text-xl mb-1">{niche.icon}</div>
-              <div className="text-sm font-body font-medium text-white">{niche.label}</div>
-              <div className="text-xs font-mono mt-0.5" style={{ color: 'var(--muted)' }}>
-                {niche.desc}
-              </div>
+              {isActive && (
+                <div className={`absolute inset-x-0 top-0 h-0.5 rounded-t-xl bg-gradient-to-r ${niche.gradient}`} />
+              )}
+              <div
+                className={`w-8 h-8 rounded-lg mb-3 bg-gradient-to-br ${niche.gradient} opacity-80`}
+                aria-hidden="true"
+              />
+              <p className="text-sm font-medium text-text">{niche.label}</p>
+              <p className="text-xs text-text-muted mt-0.5">{niche.desc}</p>
             </button>
           );
         })}

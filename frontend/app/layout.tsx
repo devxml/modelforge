@@ -1,24 +1,23 @@
-// frontend/app/layout.tsx
 import type { Metadata } from 'next';
-import { DM_Serif_Display, DM_Sans, DM_Mono } from 'next/font/google';
+import { Inter, Syne, JetBrains_Mono } from 'next/font/google';
+import { ToastProvider } from '@/components/Toast';
 import './globals.css';
 
-const dmSerif = DM_Serif_Display({
-  weight: ['400'],
-  subsets: ['latin'],
-  variable: '--font-display',
-});
-
-const dmSans = DM_Sans({
-  weight: ['300', '400', '500', '600'],
+const inter = Inter({
   subsets: ['latin'],
   variable: '--font-body',
 });
 
-const dmMono = DM_Mono({
-  weight: ['400', '500'],
+const syne = Syne({
+  subsets: ['latin'],
+  variable: '--font-display',
+  weight: ['400', '500', '600', '700', '800'],
+});
+
+const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
   variable: '--font-mono',
+  weight: ['400', '500'],
 });
 
 export const metadata: Metadata = {
@@ -28,9 +27,9 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${dmSerif.variable} ${dmSans.variable} ${dmMono.variable}`}>
-      <body className="bg-bg text-white font-body antialiased">
-        {children}
+    <html lang="en" className={`${inter.variable} ${syne.variable} ${jetbrainsMono.variable}`}>
+      <body className="bg-bg text-text font-body antialiased min-h-screen">
+        <ToastProvider>{children}</ToastProvider>
       </body>
     </html>
   );

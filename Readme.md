@@ -6,6 +6,10 @@ The platform allows users to upload multiple reference views of a character and 
 
 ---
 
+
+![Dashboard](assets/screenshots/dashboard.png)
+
+
 # ✨ Features
 
 - 🔐 Secure JWT Authentication
@@ -24,6 +28,23 @@ The platform allows users to upload multiple reference views of a character and 
 - 🛡️ Protected API Routes & Middleware
 
 ---
+
+## 📸 Screenshots
+
+### Login Page
+![Login Page](assets/screenshots/loginpage.png)
+
+### Model Upload
+![Model Upload](assets/screenshots/modeluploadpage.png)
+
+### Prompt Creation
+![Prompt Page](assets/screenshots/promptpage.png)
+
+### Generation Result
+![Generation Result](assets/screenshots/generationresult.png)
+
+---
+
 
 # 🏗️ Tech Stack
 

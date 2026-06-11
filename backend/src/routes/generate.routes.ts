@@ -1,6 +1,6 @@
 // backend/src/routes/generate.routes.ts
 import { Router } from 'express';
-import { generateScene, getGenerationHistory } from '../controllers/generate.controller';
+import { generateScene, getGenerationConfig, getGenerationHistory } from '../controllers/generate.controller';
 import { authMiddleware } from '../middleware/auth.middleware';
 import { hasCharacterMiddleware } from '../middleware/hasCharacter.middleware';
 
@@ -10,6 +10,7 @@ const router = Router();
 router.use(authMiddleware);
 router.use(hasCharacterMiddleware);
 
+router.get('/config', getGenerationConfig);
 router.post('/', generateScene);
 router.get('/history', getGenerationHistory);
 
